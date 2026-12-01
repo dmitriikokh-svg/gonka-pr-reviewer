@@ -1,0 +1,10 @@
+{
+  "name": "gonka-pr-reviewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: review every pull request with an open model on Gonka inference.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node test/run.mjs" },
+  "license": "MIT"
+}

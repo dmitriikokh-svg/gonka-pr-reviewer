@@ -1,0 +1,57 @@
+name: Gonka PR Reviewer
+description: Review every pull request with an open model on Gonka inference and leave comments on the changed lines.
+author: dmitriikokh-svg
+branding:
+  icon: eye
+  color: green
+
+inputs:
+  api-key:
+    description: API key of your Gonka inference broker. Store it as a repository secret.
+    required: true
+  base-url:
+    description: OpenAI-compatible base URL of the broker, ending in /v1.
+    required: false
+    default: https://inference.dahl.global/v1
+  model:
+    description: Model ID as the broker lists it.
+    required: false
+    default: MiniMaxAI/MiniMax-M2.7
+  fallback-models:
+    description: Comma-separated models to try, in order, when the main one is at capacity.
+    required: false
+    default: ""
+  github-token:
+    description: Token used to read the pull request and post the review.
+    required: false
+    default: ${{ github.token }}
+  max-diff-chars:
+    description: The diff sent to the model is cut at this many characters (about 4 per token).
+    required: false
+    default: "120000"
+  max-comments:
+    description: At most this many inline comments per review.
+    required: false
+    default: "12"
+  instructions:
+    description: Extra guidance for the reviewer, e.g. "We use TypeScript strict mode; ignore formatting."
+    required: false
+    default: ""
+  exclude:
+    description: Comma-separated path patterns to skip, e.g. "docs/**,*.snap". Lock files, minified and generated files are always skipped.
+    required: false
+    default: ""
+  review-drafts:
+    description: Review draft pull requests too.
+    required: false
+    default: "false"
+
+outputs:
+  comments:
+    description: Number of inline comments posted.
+  tokens:
+    description: Tokens used by the model call.
+
+runs:
+  using: node24
+  main: src/index.mjs
