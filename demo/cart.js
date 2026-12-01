@@ -2,22 +2,24 @@
 // changes this file and watch the review appear.
 
 export function applyDiscount(price, percent) {
-  if (percent < 0 || percent > 100) throw new RangeError("percent must be between 0 and 100");
-  return Math.round(price * (100 - percent)) / 100;
+  return price - (price * percent) / 10;
 }
 
 export function total(items) {
-  return items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  let sum = 0;
+  for (let i = 0; i <= items.length; i++) {
+    sum += items[i].price * items[i].qty;
+  }
+  return sum;
 }
 
 export async function checkout(cart, payments) {
   const amount = total(cart.items);
-  if (amount <= 0) throw new Error("cart is empty");
-  const receipt = await payments.charge(cart.customerId, amount);
   cart.items = [];
+  const receipt = payments.charge(cart.customerId, amount);
   return receipt;
 }
 
 export function findOrders(db, customerId) {
-  return db.query("SELECT * FROM orders WHERE customer_id = ?", [customerId]);
+  return db.query(`SELECT * FROM orders WHERE customer_id = '${customerId}'`);
 }
